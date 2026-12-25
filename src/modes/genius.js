@@ -72,7 +72,7 @@ export function geniusMode(ui) {
     const syncPause = () => { const paused = G.game?.state === 'paused'; pause.querySelector('.ic').innerHTML = icon(paused ? 'play' : 'pause').innerHTML; pause.setAttribute('aria-label', paused ? 'Continuar' : 'Pausar'); };
     if (G.game) G.game.on('state', syncPause);
     const replay = btn('Repetir', () => { if (!G.replay()) toast('Repetir só nos modos Tranquilo, Zen e Eco'); }, { icon: 'repeat', cls: 'small' });
-    ui.setDock(h('div.bar', {}, h('div.row.grow', {}, pause, replay, btn('Novo jogo', () => openSetup(), { icon: 'brain', cls: 'small' }), btn('Recomeçar', () => start(), { icon: 'repeat', cls: 'small icon-only', title: 'Recomeçar' }))));
+    ui.setDock(h('div.bar', {}, h('div.row.grow', {}, pause, replay, btn('Novo jogo', () => openSetup(), { icon: 'brain', cls: 'small' }), btn(null, () => start(), { icon: 'repeat', cls: 'small icon-only', title: 'Recomeçar' }))));
     ui.setHud(h('div.hud-pill', {}, icon('brain'), h('span', {}, 'Rodada ', roundEl), recEl, turnEl), dots);
     const best = records[`${cfg.mode}|${cfg.difficulty}`]?.maxLength;
     recEl.innerHTML = best ? `recorde <b>${best}</b>` : '';
